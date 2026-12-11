@@ -1,0 +1,52 @@
+package tests;
+
+import base.BaseTest;
+import io.qameta.allure.Allure;
+import io.qameta.allure.Feature;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+import pages.HomePage;
+import pages.LoginPage;
+import pages.MiCuentaPage;
+import utils.ConfigReades;
+
+public class LoginTest extends BaseTest {
+
+    private HomePage homePage;
+    private LoginPage loginPage;
+    private MiCuentaPage miCuentaPage;
+
+    @Test(groups = "positive", description = "Verifica el inicio de sesión con credenciales válidas")
+    @Feature("Inicio de sesión")
+    public void iniciarSesionConCredencialesValidas(){
+
+        homePage = new HomePage(driver);
+        loginPage = new LoginPage(driver);
+        miCuentaPage = new MiCuentaPage(driver);
+
+        String correo = ConfigReades.get("usuario.correo");
+        String password = ConfigReades.get("usuario.password");
+        String urlEsperada = ConfigReades.get("url.miCuenta");
+        String tituloEsperado = ConfigReades.get("titulo.miCuenta");
+
+        Allure.step("Abrir la página de inicio de sesión", () -> {
+            homePage.irAIniciarSesion();
+        });
+
+        Allure.step("Iniciar sesión con credenciales válidas", () -> {
+            loginPage.iniciarSesion(correo, password);
+        });
+
+        Allure.step("Validar la URL de Mi cuenta", () -> {
+            Assert.assertTrue(miCuentaPage.esperarUrl(urlEsperada),
+                    "Después de iniciar sesión debería abrirse Mi cuenta");
+        });
+
+        Allure.step("Validar el título de Mi cuenta", () -> {
+            Assert.assertEquals(miCuentaPage.obtenerTitulo(), tituloEsperado,
+                    "El título mostrado después de iniciar sesión no coincide con '" + tituloEsperado + "'");
+        });
+
+    }
+
+}

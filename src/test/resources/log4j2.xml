@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+
+    <!-- Ruta donde se guardarán los archivos de registro -->
+    <Properties>
+        <Property name="rutaBase">./logs</Property>
+    </Properties>
+
+    <!-- Configuración de los destinos donde se guardarán los registros-->
+    <Appenders>
+        <!-- Muestra los registros en la consola de IntelliJ -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern ="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
+        </Console>
+
+        <!-- Rota los registros al alcanzar 10 MB, con fecha e indice en el nombre -->
+        <RollingFile name="File" fileName="${rutaBase}/automation.log"
+                     filePattern="${rutaBase}/automation-%d{yyyy-MM-dd}-%i.log">
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
+            <SizeBasedTriggeringPolicy size="10MB"/>
+        </RollingFile>
+    </Appenders>
+
+    <!-- Configuración de los niveles y destinos de los registros -->
+    <Loggers>
+        <!-- Define el nivel de registro y los destinos que recibirán los mensajes -->
+        <!-- Niveles de registro: ALL, TRACE, DEBUG, INFO, WARN, ERROR, FATAL y OFF -->
+        <Root level="INFO">
+            <!-- Envía los registros a la consola -->
+            <AppenderRef ref="Console"/>
+
+            <!-- Envía los registros al archivo -->
+            <AppenderRef ref="File"/>
+        </Root>
+    </Loggers>
+
+</Configuration>
+
+
+

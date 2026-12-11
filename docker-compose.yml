@@ -1,0 +1,39 @@
+services:
+  selenium-hub:
+    image: selenium/hub:4.54.0-20261124
+    ports:
+      - "127.0.0.1:4444:4444"
+    healthcheck:
+      # Comprueba el servidor del Hub, sin exigir que los nodos ya esten registrados.
+      test: ["CMD", "curl", "--fail", "--silent", "--show-error", "--noproxy", "*", "http://localhost:4444/status"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  chrome:
+    image: selenium/node-chrome:4.54.0-20261124
+    shm_size: 2gb
+    depends_on:
+      selenium-hub:
+        condition: service_healthy
+    environment:
+      SE_EVENT_BUS_HOST: selenium-hub
+
+  edge:
+    image: selenium/node-edge:4.54.0-20261124
+    shm_size: 2gb
+    depends_on:
+      selenium-hub:
+        condition: service_healthy
+    environment:
+      SE_EVENT_BUS_HOST: selenium-hub
+
+  firefox:
+    image: selenium/node-firefox:4.54.0-20261124
+    shm_size: 2gb
+    depends_on:
+      selenium-hub:
+        condition: service_healthy
+    environment:
+      SE_EVENT_BUS_HOST: selenium-hub
