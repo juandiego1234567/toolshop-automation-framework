@@ -1,0 +1,32 @@
+services:
+  jenkins:
+    image: jenkins/jenkins:lts-jdk21
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - jenkins_data:/var/jenkins_home
+    restart: unless-stopped
+
+  agente-pruebas:
+    image: jenkins/inbound-agent:jdk25
+    environment:
+      JENKINS_URL: http://jenkins:8080
+      JENKINS_AGENT_NAME: agente-pruebas
+      JENKINS_WEB_SOCKET: "true"
+      JENKINS_AGENT_WORKDIR: /home/jenkins/agent
+      JENKINS_SECRET: "@/run/secrets/jenkins_agent_secret"
+    secrets:
+      - jenkins_agent_secret
+    volumes:
+      - agente_data:/home/jenkins/agent
+    depends_on:
+      - jenkins
+    restart: unless-stopped
+
+volumes:
+  jenkins_data:
+  agente_data:
+
+secrets:
+  jenkins_agent_secret:
+    file: ./.jenkins-agent-secret

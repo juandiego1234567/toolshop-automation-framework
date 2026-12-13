@@ -6,6 +6,7 @@ target/
 
 # Configuracion local con credenciales
 /src/test/resources/config.properties
+/.jenkins-agent-secret
 
 # Archivos generados por las pruebas
 /logs/
