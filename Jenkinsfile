@@ -36,7 +36,7 @@ pipeline {
             }
         }
 
-        stage('Ejecutar login en Grid') {
+        stage('Ejecutar login en tres navegadores') {
             steps {
                 withCredentials([
                     file(
@@ -52,9 +52,9 @@ pipeline {
                         chmod 600 src/test/resources/config.properties
 
                         mvn -B test \
+                            -Dtestng.suite=testng-grid.xml \
                             -Dejecucion.remota=true \
                             -Dgrid.url=http://selenium-hub:4444 \
-                            -Dnombre.navegador=chrome \
                             -Dnavegador.headless=true
                     '''
                 }
