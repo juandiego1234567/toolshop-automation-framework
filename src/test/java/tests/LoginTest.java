@@ -44,7 +44,7 @@ public class LoginTest extends BaseTest {
 
         Allure.step("Validar el título de Mi cuenta", () -> {
             Assert.assertEquals(miCuentaPage.obtenerTitulo(), tituloEsperado,
-                    "El título mostrado después de iniciar sesión no coincide con '" + tituloEsperado + "'");
+                    "El título mostrado después de iniciar sesión no coincide'" + tituloEsperado + "'");
         });
 
     }
