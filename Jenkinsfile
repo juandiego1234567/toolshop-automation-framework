@@ -1,26 +1,27 @@
 pipeline {
-    // Ejecuta el trabajo en el agente que tiene la etiqueta "pruebas".
+    // El trabajador ejecuta los comandos; el Controller solo coordina.
     agent {
         label 'pruebas'
     }
 
-    // Usa la instalación de Maven llamada "maven" en Jenkins.
     tools {
         maven 'maven'
     }
 
     options {
-        // Evita ejecutar dos builds de esta tarea al mismo tiempo.
         disableConcurrentBuilds()
-
-        // Detiene el pipeline si supera los diez minutos.
         timeout(time: 10, unit: 'MINUTES')
+
+        // Descargamos el proyecto en nuestra etapa, no dos veces.
+        skipDefaultCheckout()
+
+        // Conserva las ultimas 20 ejecuciones y sus reportes.
+        buildDiscarder(logRotator(numToKeepStr: '20'))
     }
 
     stages {
         stage('Comprobar herramientas') {
             steps {
-                // Muestra las versiones para comprobar el entorno del agente.
                 sh 'java -version'
                 sh 'git --version'
                 sh 'mvn -version'
@@ -29,11 +30,8 @@ pipeline {
 
         stage('Descargar proyecto') {
             steps {
-                // Descarga el código de la rama master de GitHub.
-                git branch: 'master',
-                    url: 'https://github.com/juandiego1234567/toolshop-automation-framework.git'
-
-                // Comprueba que el archivo de Maven está en el agente.
+                // Usa el repositorio y la revision asociados al Jenkinsfile.
+                checkout scm
                 sh 'ls -l pom.xml'
             }
         }
@@ -45,9 +43,35 @@ pipeline {
             }
         }
 
+        stage('Comprobar Grid') {
+            steps {
+                // Espera brevemente si Grid todavia esta arrancando.
+                // No reinicia contenedores ni repite pruebas fallidas.
+                sh '''
+                    set -eu
+
+                    for intento in 1 2 3 4 5 6 7 8 9 10; do
+                        if curl --fail --silent --show-error \
+                            --connect-timeout 3 --max-time 5 \
+                            http://selenium-hub:4444/status \
+                            | grep -Eq '"ready"[[:space:]]*:[[:space:]]*true'; then
+                            echo "Selenium Grid esta listo."
+                            exit 0
+                        fi
+
+                        echo "Grid no esta listo. Comprobacion $intento de 10."
+                        sleep 2
+                    done
+
+                    echo "ERROR: Grid no respondio como listo. Revisa el Hub y los nodos."
+                    exit 1
+                '''
+            }
+        }
+
         stage('Ejecutar login en tres navegadores') {
             steps {
-                // Obtiene el archivo privado guardado en Jenkins.
+                // Jenkins entrega el archivo privado sin guardarlo en GitHub.
                 withCredentials([
                     file(
                         credentialsId: 'toolshop-config',
@@ -55,22 +79,13 @@ pipeline {
                     )
                 ]) {
                     sh '''
-                        # No muestra los comandos que manipulan el archivo privado.
                         set +x
-
-                        # Detiene este bloque si un comando falla
-                        # o se utiliza una variable que no existe.
                         set -eu
 
-                        # Coloca la configuración donde la aplicación la busca.
                         cp "$CONFIG_PRUEBAS" src/test/resources/config.properties
-
-                        # Solo el propietario puede leer y modificar esta copia.
                         chmod 600 src/test/resources/config.properties
 
-                        # Ejecuta la suite de Chrome, Edge y Firefox en Grid.
-                        # El XML decide si se ejecutan por turnos o en paralelo.
-                        # Headless permite ejecutar sin una ventana visible.
+                        # El XML decide el orden y el paralelismo de los navegadores.
                         mvn -B test \
                             -Dtestng.suite=testng-grid.xml \
                             -Dejecucion.remota=true \
@@ -83,9 +98,8 @@ pipeline {
     }
 
     post {
-        // Ejecuta estas acciones aunque alguna prueba haya fallado.
         always {
-            // Retira las copias de la configuración privada del proyecto.
+            // Retira las copias privadas aunque falle la prueba.
             sh '''
                 set +x
                 set -eu
@@ -94,22 +108,30 @@ pipeline {
                 rm -f target/test-classes/config.properties
             '''
 
-            // Publica el resumen de pruebas y su historial en Jenkins.
-            // Lee los XML de Maven; no cambia las pruebas de TestNG a JUnit.
-            junit(
-                testResults: 'target/surefire-reports/TEST-*.xml',
-                allowEmptyResults: false
-            )
+            // Si fallamos antes de los tests, no hay resultados nuevos que publicar.
+            script {
+                if (fileExists('target/surefire-reports')) {
+                    junit(
+                        testResults: 'target/surefire-reports/TEST-*.xml',
+                        allowEmptyResults: false
+                    )
+                } else {
+                    echo 'No hay resultados de Maven: revisa la etapa que fallo.'
+                }
 
-            // Publica el reporte visual con los pasos y las capturas en allure.
-            allure(
-                commandline: 'allure',
-                includeProperties: false,
-                reportBuildPolicy: 'ALWAYS',
-                results: [
-                    [path: 'target/allure-results']
-                ]
-            )
+                if (fileExists('target/allure-results')) {
+                    allure(
+                        commandline: 'allure',
+                        includeProperties: false,
+                        reportBuildPolicy: 'ALWAYS',
+                        results: [
+                            [path: 'target/allure-results']
+                        ]
+                    )
+                } else {
+                    echo 'No hay resultados de Allure para esta ejecucion.'
+                }
+            }
         }
     }
 }
