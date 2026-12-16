@@ -37,7 +37,7 @@ public class LoginTest extends BaseTest {
             loginPage.iniciarSesion(correo, password);
         });
 
-        Allure.step("Validar la URL de Mi cuenta", () -> {
+        Allure.step("Validar la URL sea la URL de la vista Mi cuenta", () -> {
             Assert.assertTrue(miCuentaPage.esperarUrl(urlEsperada),
                     "Después de iniciar sesión debería abrirse Mi cuenta");
         });
