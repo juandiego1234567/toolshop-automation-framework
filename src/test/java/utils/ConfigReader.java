@@ -6,7 +6,7 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Properties;
 
-public class ConfigReades {
+public class ConfigReader {
 
     // Almacena las propiedades del archivo config.properties.
     private static final Properties propiedades = new Properties();
@@ -14,7 +14,7 @@ public class ConfigReades {
     // Bloque static
     // Se utiliza para cargar automáticamente las propiedades del archivo.
     static {
-        try (InputStream is = ConfigReades.class.getClassLoader().getResourceAsStream("config.properties")){
+        try (InputStream is = ConfigReader.class.getClassLoader().getResourceAsStream("config.properties")){
 
             // Si no encontró el archivo, "is" queda en null
             if (is == null){

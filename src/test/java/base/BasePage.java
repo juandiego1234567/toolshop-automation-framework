@@ -6,7 +6,7 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import utils.ConfigReades;
+import utils.ConfigReader;
 
 import java.time.Duration;
 
@@ -24,7 +24,7 @@ public class BasePage {
     // Constructor: recibe el driver desde el test y configura la espera explícita
     public BasePage(WebDriver driver) {
         this.driver = driver;
-        int tiempoDeEspera = Integer.parseInt(ConfigReades.get("espera.segundos"));
+        int tiempoDeEspera = Integer.parseInt(ConfigReader.get("espera.segundos"));
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(tiempoDeEspera));
     }
 

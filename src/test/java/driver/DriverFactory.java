@@ -10,7 +10,7 @@ import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
-import utils.ConfigReades;
+import utils.ConfigReader;
 
 import java.net.MalformedURLException;
 import java.net.URI;
@@ -32,7 +32,7 @@ public final class DriverFactory {
                 opciones.addArguments("--headless=new");
             }
             if (remota) {
-                return new RemoteWebDriver(URI.create(ConfigReades.get("grid.url")).toURL(), opciones);
+                return new RemoteWebDriver(URI.create(ConfigReader.get("grid.url")).toURL(), opciones);
             }
             return new ChromeDriver(opciones);
         }
@@ -43,7 +43,7 @@ public final class DriverFactory {
                 opciones.addArguments("--headless=new");
             }
             if (remota) {
-                return new RemoteWebDriver(URI.create(ConfigReades.get("grid.url")).toURL(), opciones);
+                return new RemoteWebDriver(URI.create(ConfigReader.get("grid.url")).toURL(), opciones);
             }
             return new EdgeDriver(opciones);
         }
@@ -54,7 +54,7 @@ public final class DriverFactory {
                 opciones.addArguments("-headless");
             }
             if (remota) {
-                return new RemoteWebDriver(URI.create(ConfigReades.get("grid.url")).toURL(), opciones);
+                return new RemoteWebDriver(URI.create(ConfigReader.get("grid.url")).toURL(), opciones);
             }
             return new FirefoxDriver(opciones);
         }

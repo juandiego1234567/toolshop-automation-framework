@@ -8,7 +8,7 @@ import org.testng.annotations.Test;
 import pages.HomePage;
 import pages.LoginPage;
 import pages.MiCuentaPage;
-import utils.ConfigReades;
+import utils.ConfigReader;
 
 public class LoginTest extends BaseTest {
 
@@ -24,10 +24,10 @@ public class LoginTest extends BaseTest {
         loginPage = new LoginPage(driver);
         miCuentaPage = new MiCuentaPage(driver);
 
-        String correo = ConfigReades.get("usuario.correo");
-        String password = ConfigReades.get("usuario.password");
-        String urlEsperada = ConfigReades.get("url.miCuenta");
-        String tituloEsperado = ConfigReades.get("titulo.miCuenta");
+        String correo = ConfigReader.get("usuario.correo");
+        String password = ConfigReader.get("usuario.password");
+        String urlEsperada = ConfigReader.get("url.miCuenta");
+        String tituloEsperado = ConfigReader.get("titulo.miCuenta");
 
         Allure.step("Abrir la página de inicio de sesión", () -> {
             homePage.irAIniciarSesion();
@@ -39,12 +39,12 @@ public class LoginTest extends BaseTest {
 
         Allure.step("Validar la URL sea la URL de la vista Mi cuenta", () -> {
             Assert.assertTrue(miCuentaPage.esperarUrl(urlEsperada),
-                    "Después de iniciar sesión debería abrirse Mi cuenta");
+                    "La URL actual no corresponde a la vista Mi cuenta después del inicio de sesión");
         });
 
         Allure.step("Validar el título de Mi cuenta", () -> {
             Assert.assertEquals(miCuentaPage.obtenerTitulo(), tituloEsperado,
-                    "El título mostrado después de iniciar sesión no coincide'" + tituloEsperado + "'");
+                    "El título de la página no coincide con el esperado: '" + tituloEsperado);
         });
 
     }

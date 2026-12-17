@@ -6,7 +6,7 @@ import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.*;
-import utils.ConfigReades;
+import utils.ConfigReader;
 
 import java.net.MalformedURLException;
 
@@ -31,10 +31,10 @@ public class BaseTest {
     public void setup(@Optional("") String navegador) throws MalformedURLException {
         // Cada bloque de la suite paralela elige su navegador; las otras ejecuciones usan la configuracion.
         if (navegador.isEmpty()) {
-            navegador = ConfigReades.get("nombre.navegador");
+            navegador = ConfigReader.get("nombre.navegador");
         }
-        boolean headless = Boolean.parseBoolean(ConfigReades.get("navegador.headless"));
-        boolean remota = Boolean.parseBoolean(ConfigReades.get("ejecucion.remota"));
+        boolean headless = Boolean.parseBoolean(ConfigReader.get("navegador.headless"));
+        boolean remota = Boolean.parseBoolean(ConfigReader.get("ejecucion.remota"));
 
         logger.info("Abriendo el navegador '{}', headless: {}, remota: {}.", navegador, headless, remota);
 
@@ -42,13 +42,13 @@ public class BaseTest {
 
         if (headless) {
             // En headless se define el tamaño para mantener el diseño de escritorio.
-            int ancho = Integer.parseInt(ConfigReades.get("navegador.ancho"));
-            int alto = Integer.parseInt(ConfigReades.get("navegador.alto"));
+            int ancho = Integer.parseInt(ConfigReader.get("navegador.ancho"));
+            int alto = Integer.parseInt(ConfigReader.get("navegador.alto"));
             driver.manage().window().setSize(new Dimension(ancho, alto));
         } else {
             driver.manage().window().maximize();
         }
-        driver.get(ConfigReades.get("url.base"));
+        driver.get(ConfigReader.get("url.base"));
     }
 
     // Se ejecuta incluso si falla la preparacion o la prueba.
