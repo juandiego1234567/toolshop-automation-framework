@@ -1,6 +1,6 @@
 {
-  "correo": "test123@hotmail.com",
-  "contrasena": "Contoso#2026**",
+  "correo": "customer@practicesoftwaretesting.com",
+  "contrasena": "welcome01",
   "urlEsperada": "https://practicesoftwaretesting.com/account",
   "tituloEsperado": "My account"
 }
