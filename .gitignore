@@ -4,8 +4,7 @@ target/
 !**/src/test/**/target/
 .kotlin
 
-# Configuracion local con credenciales
-/src/test/resources/config.properties
+# Secreto privado de conexion del agente Jenkins
 /.jenkins-agent-secret
 
 # Archivos generados por las pruebas
