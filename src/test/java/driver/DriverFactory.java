@@ -2,6 +2,7 @@ package driver;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -33,10 +34,7 @@ public final class DriverFactory {
                 if (headless) {
                     opciones.addArguments("--headless=new");
                 }
-                if (remota) {
-                    return new RemoteWebDriver(URI.create(ConfigReader.get("grid.url")).toURL(), opciones);
-                }
-                return new ChromeDriver(opciones);
+                return remota ? crearRemoto(opciones) : new ChromeDriver(opciones);
             }
 
             case "edge": {
@@ -44,10 +42,7 @@ public final class DriverFactory {
                 if (headless) {
                     opciones.addArguments("--headless=new");
                 }
-                if (remota) {
-                    return new RemoteWebDriver(URI.create(ConfigReader.get("grid.url")).toURL(), opciones);
-                }
-                return new EdgeDriver(opciones);
+                return remota ? crearRemoto(opciones) : new EdgeDriver(opciones);
             }
 
             case "firefox": {
@@ -55,10 +50,7 @@ public final class DriverFactory {
                 if (headless) {
                     opciones.addArguments("-headless");
                 }
-                if (remota) {
-                    return new RemoteWebDriver(URI.create(ConfigReader.get("grid.url")).toURL(), opciones);
-                }
-                return new FirefoxDriver(opciones);
+                return remota ? crearRemoto(opciones) : new FirefoxDriver(opciones);
             }
 
             default: {
@@ -66,5 +58,10 @@ public final class DriverFactory {
                 throw new RuntimeException("Error: El navegador especificado no es compatible.");
             }
         }
+    }
+
+    // Crea el driver remoto apuntando al Grid configurado.
+    private static WebDriver crearRemoto(Capabilities opciones) throws MalformedURLException {
+        return new RemoteWebDriver(URI.create(ConfigReader.get("grid.url")).toURL(), opciones);
     }
 }
