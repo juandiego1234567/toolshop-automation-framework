@@ -1,6 +1,7 @@
 package base;
 
 import driver.DriverFactory;
+import driver.DriverManager;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.Dimension;
@@ -13,12 +14,9 @@ import java.net.MalformedURLException;
 @Listeners(utils.TestListener.class)
 public class BaseTest {
 
-    // Driver compartido con las clases hijas (protected).
-    protected WebDriver driver;
-
-    // Devuelve el navegador para que el listener pueda tomar capturas de los fallos.
+    // Las pruebas y el listener reciben el navegador del hilo actual.
     public WebDriver getDriver() {
-        return driver;
+        return DriverManager.obtenerDriver();
     }
 
     // Inicializa el registro de mensajes de la clase actual utilizando la configuración de log4j2.xml.
@@ -38,7 +36,8 @@ public class BaseTest {
 
         logger.info("Abriendo el navegador '{}', headless: {}, remota: {}.", navegador, headless, remota);
 
-        driver = DriverFactory.crearDriver(navegador, headless, remota);
+        WebDriver driver = DriverFactory.crearDriver(navegador, headless, remota);
+        DriverManager.guardarDriver(driver);
 
         if (headless) {
             // En headless se define el tamaño para mantener el diseño de escritorio.
@@ -55,9 +54,9 @@ public class BaseTest {
     // Cierra el navegador y libera los recursos.
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
-        if (driver != null) {
+        if (getDriver() != null) {
             logger.info("Cerrando el navegador.");
-            driver.quit();
         }
+        DriverManager.cerrarDriver();
     }
 }

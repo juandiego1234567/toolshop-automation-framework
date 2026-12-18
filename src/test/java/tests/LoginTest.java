@@ -12,17 +12,14 @@ import utils.ConfigReader;
 
 public class LoginTest extends BaseTest {
 
-    private HomePage homePage;
-    private LoginPage loginPage;
-    private MiCuentaPage miCuentaPage;
-
     @Test(groups = "positive", description = "Verifica el inicio de sesión con credenciales válidas")
     @Feature("Inicio de sesión")
     public void iniciarSesionConCredencialesValidas(){
 
-        homePage = new HomePage(driver);
-        loginPage = new LoginPage(driver);
-        miCuentaPage = new MiCuentaPage(driver);
+        // Cada ejecucion crea sus propias paginas con su propio navegador.
+        HomePage homePage = new HomePage(getDriver());
+        LoginPage loginPage = new LoginPage(getDriver());
+        MiCuentaPage miCuentaPage = new MiCuentaPage(getDriver());
 
         String correo = ConfigReader.get("usuario.correo");
         String password = ConfigReader.get("usuario.password");
@@ -37,14 +34,14 @@ public class LoginTest extends BaseTest {
             loginPage.iniciarSesion(correo, password);
         });
 
-        Allure.step("Validar la URL sea la URL de la vista Mi cuenta", () -> {
+        Allure.step("Validar la URL de Mi cuenta", () -> {
             Assert.assertTrue(miCuentaPage.esperarUrl(urlEsperada),
-                    "La URL actual no corresponde a la vista Mi cuenta después del inicio de sesión");
+                    "Después de iniciar sesión debería abrirse Mi cuenta");
         });
 
         Allure.step("Validar el título de Mi cuenta", () -> {
             Assert.assertEquals(miCuentaPage.obtenerTitulo(), tituloEsperado,
-                    "El título de la página no coincide con el esperado: '" + tituloEsperado);
+                    "El título mostrado después de iniciar sesión no coincide con '" + tituloEsperado + "'");
         });
 
     }

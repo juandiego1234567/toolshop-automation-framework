@@ -14,6 +14,7 @@ import utils.ConfigReader;
 
 import java.net.MalformedURLException;
 import java.net.URI;
+import java.util.Locale;
 
 public final class DriverFactory {
 
@@ -26,40 +27,44 @@ public final class DriverFactory {
     public static WebDriver crearDriver(String navegador, boolean headless, boolean remota)
             throws MalformedURLException {
 
-        if (navegador.equalsIgnoreCase("chrome")) {
-            ChromeOptions opciones = new ChromeOptions();
-            if (headless) {
-                opciones.addArguments("--headless=new");
+        switch (navegador.toLowerCase(Locale.ROOT)) {
+            case "chrome": {
+                ChromeOptions opciones = new ChromeOptions();
+                if (headless) {
+                    opciones.addArguments("--headless=new");
+                }
+                if (remota) {
+                    return new RemoteWebDriver(URI.create(ConfigReader.get("grid.url")).toURL(), opciones);
+                }
+                return new ChromeDriver(opciones);
             }
-            if (remota) {
-                return new RemoteWebDriver(URI.create(ConfigReader.get("grid.url")).toURL(), opciones);
-            }
-            return new ChromeDriver(opciones);
-        }
 
-        if (navegador.equalsIgnoreCase("edge")) {
-            EdgeOptions opciones = new EdgeOptions();
-            if (headless) {
-                opciones.addArguments("--headless=new");
+            case "edge": {
+                EdgeOptions opciones = new EdgeOptions();
+                if (headless) {
+                    opciones.addArguments("--headless=new");
+                }
+                if (remota) {
+                    return new RemoteWebDriver(URI.create(ConfigReader.get("grid.url")).toURL(), opciones);
+                }
+                return new EdgeDriver(opciones);
             }
-            if (remota) {
-                return new RemoteWebDriver(URI.create(ConfigReader.get("grid.url")).toURL(), opciones);
-            }
-            return new EdgeDriver(opciones);
-        }
 
-        if (navegador.equalsIgnoreCase("firefox")) {
-            FirefoxOptions opciones = new FirefoxOptions();
-            if (headless) {
-                opciones.addArguments("-headless");
+            case "firefox": {
+                FirefoxOptions opciones = new FirefoxOptions();
+                if (headless) {
+                    opciones.addArguments("-headless");
+                }
+                if (remota) {
+                    return new RemoteWebDriver(URI.create(ConfigReader.get("grid.url")).toURL(), opciones);
+                }
+                return new FirefoxDriver(opciones);
             }
-            if (remota) {
-                return new RemoteWebDriver(URI.create(ConfigReader.get("grid.url")).toURL(), opciones);
-            }
-            return new FirefoxDriver(opciones);
-        }
 
-        logger.error("El navegador '{}' no es compatible. Revisa la propiedad 'nombre.navegador'.", navegador);
-        throw new RuntimeException("Error: El navegador especificado no es compatible.");
+            default: {
+                logger.error("El navegador '{}' no es compatible. Revisa la propiedad 'nombre.navegador'.", navegador);
+                throw new RuntimeException("Error: El navegador especificado no es compatible.");
+            }
+        }
     }
 }
