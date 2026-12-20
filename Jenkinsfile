@@ -4,6 +4,10 @@ pipeline {
         label 'pruebas'
     }
 
+    environment {
+        GRID_URL = 'http://selenium-hub:4444'
+    }
+
     options {
         disableConcurrentBuilds()
         timeout(time: 10, unit: 'MINUTES')
@@ -56,7 +60,7 @@ pipeline {
                     for intento in 1 2 3 4 5 6 7 8 9 10; do
                         if curl --fail --silent --show-error \
                             --connect-timeout 3 --max-time 5 \
-                            http://selenium-hub:4444/status \
+                            "${GRID_URL}/status" \
                             | grep -Eq '"ready"[[:space:]]*:[[:space:]]*true'; then
                             echo "Selenium Grid esta listo."
                             exit 0
@@ -74,14 +78,14 @@ pipeline {
 
         stage('Ejecutar pruebas en Selenium Grid') {
             steps {
+                // La suite XML define los navegadores y el paralelismo.
                 sh '''
                     set -eu
 
-                    # El XML decide el orden y el paralelismo de los navegadores.
                     sh ./mvnw -B test \
                         -Dtestng.suite=testng-grid.xml \
                         -Dejecucion.remota=true \
-                        -Dgrid.url=http://selenium-hub:4444 \
+                        -Dgrid.url="${GRID_URL}" \
                         -Dnavegador.headless=true
                 '''
             }
