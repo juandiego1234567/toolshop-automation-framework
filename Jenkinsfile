@@ -4,10 +4,6 @@ pipeline {
         label 'pruebas'
     }
 
-    tools {
-        maven 'maven'
-    }
-
     options {
         disableConcurrentBuilds()
         timeout(time: 10, unit: 'MINUTES')
@@ -31,7 +27,6 @@ pipeline {
             steps {
                 sh 'java -version'
                 sh 'git --version'
-                sh 'mvn -version'
             }
         }
 
@@ -40,13 +35,14 @@ pipeline {
                 // Usa el repositorio y la revision asociados al Jenkinsfile.
                 checkout scm
                 sh 'ls -l pom.xml'
+                sh 'sh ./mvnw -version'
             }
         }
 
         stage('Compilar pruebas') {
             steps {
                 // Borra los resultados anteriores y compila sin ejecutar tests.
-                sh 'mvn -B clean test-compile'
+                sh 'sh ./mvnw -B clean test-compile'
             }
         }
 
@@ -82,7 +78,7 @@ pipeline {
                     set -eu
 
                     # El XML decide el orden y el paralelismo de los navegadores.
-                    mvn -B test \
+                    sh ./mvnw -B test \
                         -Dtestng.suite=testng-grid.xml \
                         -Dejecucion.remota=true \
                         -Dgrid.url=http://selenium-hub:4444 \
