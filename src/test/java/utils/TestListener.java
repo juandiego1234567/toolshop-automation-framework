@@ -66,7 +66,7 @@ public class TestListener implements ITestListener, IConfigurationListener {
         int pruebasFallidas = contexto.getFailedTests().size();
         int pruebasOmitidas = contexto.getSkippedTests().size();
 
-        registrarInfo("[FIN DE EJECUCION] Aprobadas: " + pruebasAprobadas  + " | Fallidas: " + pruebasFallidas  + " | Omitidas: " + pruebasOmitidas);
+        registrarInfo("[FIN DE EJECUCION] Aprobadas: " + pruebasAprobadas + " | Fallidas: " + pruebasFallidas + " | Omitidas: " + pruebasOmitidas);
     }
 
     // Guarda el mensaje en TestNG y lo registra con nivel INFO en Log4j, sin duplicarlo en consola.
@@ -88,7 +88,6 @@ public class TestListener implements ITestListener, IConfigurationListener {
 
         guardarCaptura(resultado);
     }
-
 
     // Guarda un PNG del fallo y lo adjunta a Allure antes de cerrar el navegador.
     private void guardarCaptura(ITestResult resultado) {
@@ -117,4 +116,3 @@ public class TestListener implements ITestListener, IConfigurationListener {
         }
     }
 }
-

@@ -19,6 +19,13 @@ pipeline {
         buildDiscarder(logRotator(numToKeepStr: '20'))
     }
 
+    triggers {
+        // Jenkins corre en Docker local, sin una URL publica accesible desde GitHub.
+        // Por eso consulta el repositorio en lugar de recibir un webhook.
+        // Revisa cada cinco minutos; solo ejecuta pruebas si detecta cambios.
+        pollSCM('H/5 * * * *')
+    }
+
     stages {
         stage('Comprobar herramientas') {
             steps {
@@ -69,45 +76,24 @@ pipeline {
             }
         }
 
-        stage('Ejecutar login en tres navegadores') {
+        stage('Ejecutar pruebas en Selenium Grid') {
             steps {
-                // Jenkins entrega el archivo privado sin guardarlo en GitHub.
-                withCredentials([
-                    file(
-                        credentialsId: 'toolshop-config',
-                        variable: 'CONFIG_PRUEBAS'
-                    )
-                ]) {
-                    sh '''
-                        set +x
-                        set -eu
+                sh '''
+                    set -eu
 
-                        cp "$CONFIG_PRUEBAS" src/test/resources/config.properties
-                        chmod 600 src/test/resources/config.properties
-
-                        # El XML decide el orden y el paralelismo de los navegadores.
-                        mvn -B test \
-                            -Dtestng.suite=testng-grid.xml \
-                            -Dejecucion.remota=true \
-                            -Dgrid.url=http://selenium-hub:4444 \
-                            -Dnavegador.headless=true
-                    '''
-                }
+                    # El XML decide el orden y el paralelismo de los navegadores.
+                    mvn -B test \
+                        -Dtestng.suite=testng-grid.xml \
+                        -Dejecucion.remota=true \
+                        -Dgrid.url=http://selenium-hub:4444 \
+                        -Dnavegador.headless=true
+                '''
             }
         }
     }
 
     post {
         always {
-            // Retira las copias privadas aunque falle la prueba.
-            sh '''
-                set +x
-                set -eu
-
-                rm -f src/test/resources/config.properties
-                rm -f target/test-classes/config.properties
-            '''
-
             // Si fallamos antes de los tests, no hay resultados nuevos que publicar.
             script {
                 if (fileExists('target/surefire-reports')) {

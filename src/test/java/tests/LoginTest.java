@@ -3,9 +3,7 @@ package tests;
 import base.BaseTest;
 import com.fasterxml.jackson.databind.JsonNode;
 import io.qameta.allure.Allure;
-import io.qameta.allure.Description;
 import io.qameta.allure.Feature;
-import io.qameta.allure.Story;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.HomePage;
@@ -17,7 +15,7 @@ public class LoginTest extends BaseTest {
 
     @Test(groups = "positive", description = "Verifica el inicio de sesión con credenciales válidas")
     @Feature("Inicio de sesión")
-    public void iniciarSesionConCredencialesValidas(){
+    public void iniciarSesionConCredencialesValidas() {
 
         // Cada ejecucion crea sus propias paginas con su propio navegador.
         HomePage homePage = new HomePage(getDriver());
@@ -49,7 +47,6 @@ public class LoginTest extends BaseTest {
             Assert.assertEquals(miCuentaPage.obtenerTitulo(), tituloEsperado,
                     "El título mostrado después de iniciar sesión no coincide con '" + tituloEsperado + "'");
         });
-
     }
 
 }
