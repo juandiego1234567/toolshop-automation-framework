@@ -1,0 +1,6 @@
+{
+  "correo": "correo.sinarroba.com",
+  "contrasena": "welcome01",
+  "urlEsperada": "https://practicesoftwaretesting.com/auth/login",
+  "mensajeEsperado": "El formato del correo electrónico no es válido"
+}

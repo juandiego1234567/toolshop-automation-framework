@@ -1,0 +1,6 @@
+{
+  "correo": "customer2@practicesoftwaretesting.com",
+  "contrasena": "claveIncorrecta123",
+  "urlEsperada": "https://practicesoftwaretesting.com/auth/login",
+  "mensajeEsperado": "Invalid email or password"
+}

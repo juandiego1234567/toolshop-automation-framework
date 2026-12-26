@@ -2,5 +2,5 @@
   "correo": "customer@practicesoftwaretesting.com",
   "contrasena": "welcome01",
   "urlEsperada": "https://practicesoftwaretesting.com/account",
-  "tituloEsperado": "My account"
+  "tituloEsperado": "Mi cuenta"
 }

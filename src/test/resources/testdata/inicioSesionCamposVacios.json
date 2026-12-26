@@ -1,0 +1,7 @@
+{
+  "correo": "",
+  "contrasena": "",
+  "urlEsperada": "https://practicesoftwaretesting.com/auth/login",
+  "mensajeCorreoEsperado": "El correo electrónico es obligatorio",
+  "mensajeContrasenaEsperado": "La contraseña es obligatoria"
+}
