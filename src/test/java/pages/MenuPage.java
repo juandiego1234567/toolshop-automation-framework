@@ -3,6 +3,7 @@ package pages;
 import base.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class MenuPage extends BasePage {
 
@@ -22,5 +23,10 @@ public class MenuPage extends BasePage {
 
         hacerClic(botonCategorias);
         hacerClic(opcionCategoria);
+    }
+
+    public boolean esperarCantidadCarrito(int cantidad) {
+        return wait.until(ExpectedConditions.textToBe(
+                By.xpath("//*[@data-test='cart-quantity']"), String.valueOf(cantidad)));
     }
 }

@@ -63,4 +63,11 @@ public class CategoriaPage extends BasePage {
     public String obtenerMensajeSinProductos() {
         return obtenerTextoVisible(mensajeSinProductos);
     }
+
+    // Abre el detalle de un producto visible en la lista.
+    public void abrirProducto(String nombre) {
+        hacerClic(By.xpath(
+                "//*[@data-test='product-name' and normalize-space()='" + nombre + "']"));
+    }
+
 }
