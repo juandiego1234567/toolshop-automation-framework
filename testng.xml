@@ -4,7 +4,7 @@
     <test name="Pruebas funcionales">
         <classes>
             <class name="tests.LoginTest"/>
-            <!-- Agregar aquí las demás clases de prueba -->
+            <class name="tests.CategoriasTest"></class>
         </classes>
     </test>
 </suite>

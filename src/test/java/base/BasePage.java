@@ -9,6 +9,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import utils.ConfigReader;
 
 import java.time.Duration;
+import java.util.List;
 
 public class BasePage {
 
@@ -34,6 +35,11 @@ public class BasePage {
                 ExpectedConditions.visibilityOfElementLocated(locator)
         );
         return element;
+    }
+
+    // Espera a que exista al menos un elemento y todos los encontrados sean visibles; devuelve la lista.
+    public List<WebElement> obtenerElementos(By localizador) {
+        return wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(localizador));
     }
 
     // Espera hasta que el elemento esté visible y habilitado, y lo devuelve.

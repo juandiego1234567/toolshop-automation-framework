@@ -1,0 +1,28 @@
+{
+  "categorias": [
+    {
+      "nombre": "Herramientas manuales",
+      "url": "https://practicesoftwaretesting.com/category/hand-tools",
+      "titulo": "Categoría: Hand Tools"
+    },
+    {
+      "nombre": "Herramientas eléctricas",
+      "url": "https://practicesoftwaretesting.com/category/power-tools",
+      "titulo": "Categoría: Power Tools"
+    },
+    {
+      "nombre": "Otros",
+      "url": "https://practicesoftwaretesting.com/category/other",
+      "titulo": "Categoría: Other"
+    },
+    {
+      "nombre": "Herramientas especiales",
+      "url": "https://practicesoftwaretesting.com/category/special-tools",
+      "titulo": "Categoría: Special Tools"
+    }
+  ],
+  "orden": "price,asc",
+  "filtro": "Hammer",
+  "categoriaSinProductos": "Herramientas especiales",
+  "mensajeSinProductos": "No se encontraron productos."
+}

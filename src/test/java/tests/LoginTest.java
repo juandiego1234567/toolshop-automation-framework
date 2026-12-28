@@ -6,7 +6,7 @@ import io.qameta.allure.Allure;
 import io.qameta.allure.Feature;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-import pages.HomePage;
+import pages.MenuPage;
 import pages.LoginPage;
 import pages.MiCuentaPage;
 import utils.JsonDataReader;
@@ -17,11 +17,11 @@ public class LoginTest extends BaseTest {
     @Feature("Inicio de sesión")
     public void visualizarFormularioDeInicioDeSesion() {
 
-        HomePage homePage = new HomePage(getDriver());
+        MenuPage menuPage = new MenuPage(getDriver());
         LoginPage loginPage = new LoginPage(getDriver());
 
         Allure.step("Abrir la página de inicio de sesión", () -> {
-            homePage.irAIniciarSesion();
+            menuPage.irAIniciarSesion();
         });
 
         Allure.step("Validar el campo de correo", () -> {
@@ -44,7 +44,7 @@ public class LoginTest extends BaseTest {
     @Feature("Inicio de sesión")
     public void iniciarSesionConCredencialesValidas() {
 
-        HomePage homePage = new HomePage(getDriver());
+        MenuPage menuPage = new MenuPage(getDriver());
         LoginPage loginPage = new LoginPage(getDriver());
         MiCuentaPage miCuentaPage = new MiCuentaPage(getDriver());
 
@@ -57,7 +57,7 @@ public class LoginTest extends BaseTest {
         String tituloEsperado = datos.required("tituloEsperado").requireNonNull().asText();
 
         Allure.step("Abrir la página de inicio de sesión", () -> {
-            homePage.irAIniciarSesion();
+            menuPage.irAIniciarSesion();
         });
 
         Allure.step("Iniciar sesión con credenciales válidas", () -> {
@@ -79,7 +79,7 @@ public class LoginTest extends BaseTest {
     @Feature("Inicio de sesión")
     public void iniciarSesionConContrasenaIncorrecta() {
 
-        HomePage homePage = new HomePage(getDriver());
+        MenuPage menuPage = new MenuPage(getDriver());
         LoginPage loginPage = new LoginPage(getDriver());
 
         JsonDataReader lector = new JsonDataReader();
@@ -90,7 +90,7 @@ public class LoginTest extends BaseTest {
         String mensajeEsperado = datos.required("mensajeEsperado").requireNonNull().asText();
 
         Allure.step("Abrir la página de inicio de sesión", () -> {
-            homePage.irAIniciarSesion();
+            menuPage.irAIniciarSesion();
         });
 
         Allure.step("Iniciar sesión con una contraseña incorrecta", () -> {
@@ -112,7 +112,7 @@ public class LoginTest extends BaseTest {
     @Feature("Inicio de sesión")
     public void iniciarSesionConCorreoEnFormatoInvalido() {
 
-        HomePage homePage = new HomePage(getDriver());
+        MenuPage menuPage = new MenuPage(getDriver());
         LoginPage loginPage = new LoginPage(getDriver());
 
         JsonDataReader lector = new JsonDataReader();
@@ -123,7 +123,7 @@ public class LoginTest extends BaseTest {
         String mensajeEsperado = datos.required("mensajeEsperado").requireNonNull().asText();
 
         Allure.step("Abrir la página de inicio de sesión", () -> {
-            homePage.irAIniciarSesion();
+            menuPage.irAIniciarSesion();
         });
 
         Allure.step("Iniciar sesión con un correo en formato inválido", () -> {
@@ -145,7 +145,7 @@ public class LoginTest extends BaseTest {
     @Feature("Inicio de sesión")
     public void iniciarSesionConCamposVacios() {
 
-        HomePage homePage = new HomePage(getDriver());
+        MenuPage menuPage = new MenuPage(getDriver());
         LoginPage loginPage = new LoginPage(getDriver());
 
         JsonDataReader lector = new JsonDataReader();
@@ -157,7 +157,7 @@ public class LoginTest extends BaseTest {
         String mensajeContrasenaEsperado = datos.required("mensajeContrasenaEsperado").requireNonNull().asText();
 
         Allure.step("Abrir la página de inicio de sesión", () -> {
-            homePage.irAIniciarSesion();
+            menuPage.irAIniciarSesion();
         });
 
         Allure.step("Enviar el formulario con los campos vacíos", () -> {
