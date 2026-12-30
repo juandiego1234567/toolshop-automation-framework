@@ -1,0 +1,10 @@
+{
+  "categoria": "Herramientas manuales",
+  "nombre": "Combination Pliers",
+  "precio": 14.15,
+  "cantidadInicial": 1,
+  "cantidadNueva": 3,
+  "totalEsperado": "$42.45",
+  "cantidadInvalida": 0,
+  "totalInicial": "$14.15"
+}

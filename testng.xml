@@ -6,6 +6,7 @@
             <class name="tests.LoginTest"/>
             <class name="tests.CategoriasTest"></class>
             <class name="tests.ProductoTest"></class>
+            <class name="tests.CarritoTest"></class>
         </classes>
     </test>
 </suite>
