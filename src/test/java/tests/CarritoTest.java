@@ -82,17 +82,18 @@ public class CarritoTest extends BaseTest {
 
         CarritoPage carritoPage = new CarritoPage(getDriver());
         JsonNode datos = leerDatos();
+        String nombreProducto = datos.required("nombre").requireNonNull().asText();
 
         Allure.step("Agregar un producto y abrir el carrito", () -> {
             prepararCarritoConProducto(datos);
         });
 
         Allure.step("Eliminar el producto", () -> {
-            carritoPage.eliminarProducto();
+            carritoPage.eliminarProducto(nombreProducto);
         });
 
         Allure.step("Validar que el producto ya no aparezca", () -> {
-            Assert.assertTrue(carritoPage.esperarProductoEliminado(),
+            Assert.assertTrue(carritoPage.esperarProductoEliminado(nombreProducto),
                     "El producto sigue en el carrito");
         });
     }
