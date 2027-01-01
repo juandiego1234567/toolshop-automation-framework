@@ -12,6 +12,7 @@ public class LoginPage extends BasePage {
     private final By mensajeError = By.xpath("//div[@data-test='login-error']");
     private final By mensajeCorreo = By.xpath("//div[@data-test='email-error']");
     private final By mensajeContrasena = By.xpath("//div[@data-test='password-error']");
+    private final By enlaceRegistro = By.xpath("//a[@data-test='register-link']");
 
     public LoginPage(WebDriver driver) {
         super(driver);
@@ -21,6 +22,10 @@ public class LoginPage extends BasePage {
         escribirTexto(campoCorreo, correo);
         escribirTexto(campoPassword, password);
         hacerClic(botonIniciarSesion);
+    }
+
+    public void irARegistro(){
+        hacerClic(enlaceRegistro);
     }
 
     public String obtenerMensajeError(){

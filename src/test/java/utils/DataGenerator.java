@@ -10,24 +10,29 @@ public class DataGenerator {
     // Generador de datos falsos de Datafaker, configurado en español.
     private static final Faker generadorDatos = new Faker(Locale.forLanguageTag("es"));
 
-    public static String generarCedula(){
+    public static String generarCedula() {
         return RandomStringUtils.insecure().nextNumeric(10);
     }
 
-    public static String generarNombre(){
+    public static String generarNombre() {
         return generadorDatos.name().firstName();
     }
 
-    public static String generarApellido(){
+    public static String generarApellido() {
         return generadorDatos.name().lastName();
     }
 
-    public static String generarCorreo(){
-        return generadorDatos.internet().emailAddress();
+    // Correo distinto en cada ejecución y sin tildes.
+    public static String generarCorreo() {
+        return "qa." + RandomStringUtils.insecure().nextAlphanumeric(10).toLowerCase() + "@example.com";
     }
 
-    public static String generarContrasena(){
-        return RandomStringUtils.insecure().nextAlphanumeric(10);
+    // El prefijo garantiza mayúscula, minúscula, número y símbolo.
+    public static String generarContrasena() {
+        return "Qa7#" + RandomStringUtils.insecure().nextAlphanumeric(8);
     }
 
+    public static String generarTelefono() {
+        return "3" + RandomStringUtils.insecure().nextNumeric(9);
+    }
 }

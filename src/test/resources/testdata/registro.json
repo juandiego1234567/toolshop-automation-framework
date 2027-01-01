@@ -1,0 +1,12 @@
+{
+  "fechaNacimiento": "1995-05-20",
+  "pais": "CO",
+  "codigoPostal": "130001",
+  "numero": "42",
+  "calle": "Calle de Prueba",
+  "ciudad": "Cartagena",
+  "estado": "Bolivar",
+  "correoExistente": "customer@practicesoftwaretesting.com",
+  "contrasenaDebil": "abc",
+  "urlLogin": "https://practicesoftwaretesting.com/auth/login"
+}
